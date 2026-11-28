@@ -54,7 +54,7 @@ async function fetch_itms(repo, type, dest, compHTML = null){ // comp stands for
 document.addEventListener('click', (event) => {
     // Check for class '.videoBtn'
     const btn = event.target.closest('.videoBtn');
-    if (!btn) return; // Exit if it wasn't a video button
+    if (!btn) return;
 
     // Find parent column containing specific button
     const column = btn.closest('.column');

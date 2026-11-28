@@ -84,8 +84,6 @@
                             <p>A more casual read, suitable for the commute.</p>
                         </details>
                     </div>
-                </div>
-                <div class="row">
                     <div class="column">
                         <details>
                             <summary>On Treatises</summary>
@@ -112,10 +110,9 @@
                     </button>
                 </div>
         </section>
-        <div class="crt-container">
-            <canvas id="lifeCanvas"></canvas>
-            <div class="scanlines"></div>
-        </div>
+        <div class="scanlines"></div>
+        <canvas id="lifeCanvas"></canvas>
+
         <script type="module">
             import { init_life, init_svg_filter } from './main.js';
             init_life('#081138');
