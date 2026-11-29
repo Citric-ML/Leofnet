@@ -244,6 +244,14 @@ section {
     box-sizing: border-box;
 }
 
+.display-Element {
+    width: 80%;
+    height: 80%;
+}
+.scrollable {
+    height: 100%;
+    overflow: auto;
+}
 /*Section-specific styles*/
 
 

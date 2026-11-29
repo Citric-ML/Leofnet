@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("archive-container");
     // Remember to update this number every time a new edition is published
-    const totalPublications = 1;
+    const totalPublications = 0;
     const repopath = "https:/citric-ml.github.io/leofnet";
 
     // Loop through publications
@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         const descPath = `.${pubFolder}/desc.txt`;
 
         // Create section and internal elements
-        const section = document.createElement("section");
-        section.className = "publication-section";
+        const section = document.createElement("div");
+        section.className = "publication-section screen";
 
         const h2 = document.createElement("h2");
         h2.textContent = `Publication ${x}`;

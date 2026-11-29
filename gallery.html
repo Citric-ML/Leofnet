@@ -32,6 +32,7 @@
                     </li>
                 </ul> 
             </nav>
+            <a href="bolt.html"><img class="nav-icon" src="./assets/icon_bare.png" alt="LME Icon - The Mason Star Bolt"></a>
         </div>
         <section id="desc-gallery">
             <h1>The Leoffen Gallery</h1>
@@ -60,34 +61,37 @@
                 </div>
             </div>
         </section>
-        <section id="photo-desc">
-            <h2>Photographs</h2>
-            <div class="screen">
-                <p>Below is a repository of photographs taken as part of the Leof Visual Media Project.</p>
-                <div id="photoscroll"></div>
-            </div>
-        </section>
-        <section id="music-desc">
-            <h2>Music (audio)</h2>
-            <div class="screen">
-                <p>Below is a repository of audio recordings of created taken as part of the Leof Audio Works Project.</p>
-                <div id="musicscroll"></div>
-            </div>
-        </section>
-        <section id="video-desc">
-            <h2>Videos</h2>
-            <div class="screen">
-                <p>Below is a repository of video recordings taken as part of the Leof Video Media Project.</p>
-                <div id="vidscroll"></div>
-            </div>
-        </section>
-        <section id="design-desc">
-            <h2>Designs</h2>
-            <div class="screen">
-                <p>Below is a repository of designs created as part of the Leof Visual Works Project.</p>
-                <div id="designscroll"></div>
-            </div>
-        </section>
+        <main>
+            <section id="photo-desc">
+                <h2>Photographs</h2>
+                <div class="screen">
+                    <p>Below is a repository of photographs taken as part of the Leof Visual Media Project.</p>
+                    <div id="photoscroll" class="scrollable screen"></div>
+                </div>
+            </section>
+            <section id="music-desc">
+                <h2>Music (audio)</h2>
+                <div class="screen">
+                    <p>Below is a repository of audio recordings of created taken as part of the Leof Audio Works Project.</p>
+                    <div id="musicscroll" class="scrollable screen"></div>
+                </div>
+            </section>
+            <section id="video-desc">
+                <h2>Videos</h2>
+                <div class="screen">
+                    <p>Below is a repository of video recordings taken as part of the Leof Video Media Project.</p>
+                    <div id="vidscroll" class="scrollable screen"></div>
+                </div>
+            </section>
+            <section id="design-desc">
+                <h2>Designs</h2>
+                <div class="screen">
+                    <p>Below is a repository of designs created as part of the Leof Visual Works Project.</p>
+                    <div id="designscroll" class='scrollable screen'></div>
+                </div>
+            </section>
+            <script src="./gallery.js"></script>
+        </main>
         <div class="crt-container">
             <canvas id="lifeCanvas"></canvas>
             <div class="scanlines"></div>
@@ -97,6 +101,5 @@
             init_life('#001c0a');
             init_svg_filter(0.5, 100);
         </script>
-        <script src="./gallery.js"></script>
     </body>
 </html>

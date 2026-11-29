@@ -1,106 +1,116 @@
-// must be split into rows and columns
-async function fetch_itms(repo, type, dest, compHTML = null){ // comp stands for component; the extra component which must be added in the form of innerHTML. It is set to null by default.
-    // finding number of items from folder metadata 
+// Must be split into rows and columns
+async function fetch_itms(repo, type, dest, compHTML = null) {
+    if (!dest) {
+        console.warn(`Destination element not found for ${repo}`);
+        return;
+    }
+
     const metaData = `${repo}/meta.txt`;
-    let lines = []
+    let lines = [];
+    let numItms = 0;
+
     try {
         const response = await fetch(metaData);
-        if (response.ok) {
-            const text = await response.text();
-            lines = text.split(/\r?\n/); // description must contain one line as the number of items and the rest naming then
-            numitm = parseInt(lines[0], 10); // gotta remember base10 :3
-        } else {
-            p.textContent = "gallery metadata unavailable.";
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
         }
+        const text = await response.text();
+        lines = text
+            .split(/\r?\n/)
+            .map(line => line.trim())
+            .filter(line => line.length > 0);
+        // first line of meta.txt must be an integer
+        numItms = parseInt(lines[0], 10) || 0;
     } catch (error) {
-        console.error(`Could not load metadata:`, error);
-        p.textContent = "Error loading metadata";
+        console.error(`Could not load metadata from ${metaData}:`, error);
+        const errorMsg = document.createElement('p');
+        errorMsg.textContent = "Gallery metadata unavailable.";
+        dest.appendChild(errorMsg);
+        return;
     }
 
     const container = document.createElement('div');
     container.className = "container";
+
     const row = document.createElement('div');
     row.className = "row";
-    // creating a column for each with the photo and the name
-    for (i = 0; i =< numitms; i++) {
-        let col = document.createElement('div');
-        col.className = "column"
 
-        const fullLink = `${repo}/itm${i}`;
-        let itm = document.createElement(type);
-        itm.src = `${fullLink}`;
+    for (let i = 0; i < numItms; i++) {
+        const col = document.createElement('div');
+        col.className = "column";
+        let name = lines[i+1]
+        const fullLink = `${repo}/${name}`;
+        const itm = document.createElement(type);
+        itm.className = 'display-Element'
+        itm.src = fullLink;
 
-        if (type === 'video' || type === 'itm') {
+        if (type === 'video' || type === 'audio') {
             itm.controls = true;
         }
-        let description = document.createElement('p');
-        description.textContent = lines[i + 1] || "";
+
+        const description = document.createElement('p');
+        description.textContent = name
+            .replaceAll('.png', '')
+            .replace('-_', '')
+            .replaceAll('.mp4', '')
+            .replaceAll('.mp3', '')
+            .replaceAll('.jpg', '') || "";
+
         col.appendChild(itm);
         col.appendChild(description);
 
-        // inject extra component html if given
         if (compHTML) {
-            let compWrapper = document.createElement('div');
+            const compWrapper = document.createElement('div');
             compWrapper.innerHTML = compHTML;
             col.appendChild(compWrapper);
         }
+
         row.appendChild(col);
     }
+
+    container.appendChild(row);
     dest.appendChild(container);
 }
 
-// click handling
-
-document.addEventListener('click', (event) => {
-    // Check for class '.videoBtn'
-    const btn = event.target.closest('.videoBtn');
-    if (!btn) return;
-
-    // Find parent column containing specific button
-    const column = btn.closest('.column');
-    const video = column.querySelector('video');
-
-    if (video) {
-        if (video.paused) {
-            video.play();
-            btn.textContent = 'Pause';
-        } else {
-            video.pause();
-            btn.textContent = 'Play';
-        }
-    }
-});
-
-
-document.addEventListener('click', (event) => {
-    const btn = event.target.closest('.audioBtn');
+// Shared play/pause handler for media buttons
+function handleMediaToggle(event, selector, tagName) {
+    const btn = event.target.closest(selector);
     if (!btn) return;
 
     const column = btn.closest('.column');
-    const audio = column.querySelector('audio');
+    const media = column ? column.querySelector(tagName) : null;
 
-    if (audio) {
-        if (audio.paused) {
-            audio.play();
+    if (media) {
+        if (media.paused) {
+            media.play();
             btn.textContent = 'Pause';
         } else {
-            audio.pause();
+            media.pause();
             btn.textContent = 'Play';
         }
     }
+}
+
+document.addEventListener('click', (event) => {
+    handleMediaToggle(event, '.videoBtn', 'video');
+    handleMediaToggle(event, '.audioBtn', 'audio');
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-    const photobox = document.getElementById("photo-desc");
-    const videobox = document.getElementById("video-desc");
-    const musicbox = document.getElementById("music-desc");
-    const designbox = document.getElementById("design-desc");
-    const videoComp = '<btn class="videoBtn">pause/unpause</btn>'
-    const audioComp = '<btn class="audioBtn">pause/unpause</btn>'
-    fetch_itms('./assets/gallery', 'img', photobox);
-    fetch_itms('./assets/vidgallery', 'video', videobox, videoComp); 
-    fetch_itms('./assets/musicgallery', 'audio', musicbox, audioComp);
-    fetch_itms('./assets/designgallery', 'img', designbox); // this one's technically another photo album, but its purpose is different
-};
+    const photobox = document.getElementById("photoscroll");
+    const videobox = document.getElementById("vidscroll");
+    const musicbox = document.getElementById("musicscroll");
+    const designbox = document.getElementById("designscroll");
+
+    const videoComp = '<button type="button" class="videoBtn">Play</button>';
+    const audioComp = '<button type="button" class="audioBtn">Play</button>';
+
+    await Promise.all([
+        fetch_itms('./assets/gallery', 'img', photobox),
+        fetch_itms('./assets/vidgallery', 'video', videobox, videoComp),
+        fetch_itms('./assets/musicgallery', 'audio', musicbox, audioComp),
+        fetch_itms('./assets/designgallery', 'img', designbox)
+    ]);
+});
 
 
