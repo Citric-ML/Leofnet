@@ -162,6 +162,7 @@ ul li a:hover {
 }
 .column {
     display: flex;
+    flex-direction: column;
     padding: 10px;
     margin: 30px;
     color: white;
