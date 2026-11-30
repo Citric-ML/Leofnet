@@ -51,7 +51,8 @@ async function fetch_itms(repo, type, dest, compHTML = null) {
         const description = document.createElement('p');
         description.textContent = name
             .replaceAll('.png', '')
-            .replace('-_', '')
+            .replaceAll('-', '')
+            .replaceAll('_', ' ')
             .replaceAll('.mp4', '')
             .replaceAll('.mp3', '')
             .replaceAll('.jpg', '') || "";
