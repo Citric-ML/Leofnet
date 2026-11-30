@@ -250,6 +250,7 @@ section {
     width: auto;
     height: 80%;
     max-height: 600px;
+    align-self: flex-start;
 }
 .scrollable {
     max-height: 1000px;
