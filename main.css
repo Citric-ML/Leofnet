@@ -125,7 +125,7 @@ a:active {
     height: 100px;
     background-color: transparent;
 }
-ul li {
+.nav ul li {
     float: left;
 }
 ul li a {
@@ -237,6 +237,7 @@ html {
     display: block;
     min-width: 0;
     min-height: 0;
+    line-height: 2;
 }
 section {
     width: 100%;

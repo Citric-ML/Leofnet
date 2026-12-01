@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("archive-container");
     // Remember to update this number every time a new edition is published
-    const totalPublications = 0;
+    const totalPublications = 1;
     const repopath = "https:/citric-ml.github.io/leofnet";
 
     // Loop through publications
@@ -44,12 +44,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Loop to create buttons
         for (let j = 1; j <= numitm; j++) {
             const button = document.createElement("a");
-            const itmlink = `itm${j}.html`;
+            const itmlink = lines[j+1];
             const fullLink = `.${pubFolder}/${itmlink}`;
+            console.log(fullLink)
+            console.log(itmlink)
             button.href = `${fullLink}`;
             
             // Use fallback text if lines failed to fetch
-            button.textContent = lines[j + 2] || `Item ${j}`;
+            button.textContent = lines[j + 1]
+                .replaceAll('.html', '')
+                .replaceAll('-', '')
+                .replaceAll('_', ' ') || `Item ${j}`;
             button.className = "repo-btn";
             button.target = "_blank";
 
